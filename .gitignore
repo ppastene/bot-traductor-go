@@ -1,0 +1,4 @@
+.env
+bot
+bot.log
+bot.pid
