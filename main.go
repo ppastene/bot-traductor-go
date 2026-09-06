@@ -10,6 +10,7 @@ import (
 	"strings"
 	"sync"
 	"syscall"
+	"time"
 
 	"llcl-traductor-bot/config"
 	"llcl-traductor-bot/discord"
@@ -26,7 +27,14 @@ func main() {
 		os.Exit(1)
 	}
 
-	tr, err := translator.New(cfg.TranslatorService, cfg.DeepLToken)
+	tr, err := translator.New(translator.Options{
+		Services:          cfg.TranslatorServices,
+		DeepLToken:        cfg.DeepLToken,
+		GoogleCloudAPIKey: cfg.GoogleCloudAPIKey,
+		CooldownLimit:     cfg.CooldownLimit,
+		CooldownWindow:    time.Duration(cfg.WindowMinutes) * time.Minute,
+		CooldownPeriod:    time.Duration(cfg.CooldownMinutes) * time.Minute,
+	})
 	if err != nil {
 		slog.Error("Error configurando el servicio de traducción", "error", err)
 		os.Exit(1)

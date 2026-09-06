@@ -108,7 +108,7 @@ func (b *Bot) handleTraduccion(channelID, contenido string) {
 
 	b.send(channelID, fmt.Sprintf("🌐 (%s) %s", idioma, traduccion))
 	slog.Info("Bot Traductor: traducción exitosa",
-		"servicio", b.translator.Name(),
+		"servicio", translator.NombreActivo(b.translator),
 		"idioma", idioma,
 		"texto", truncar(texto, 50),
 		"segundos", fmt.Sprintf("%.4f", time.Since(inicio).Seconds()))
